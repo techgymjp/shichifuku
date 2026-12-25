@@ -138,6 +138,7 @@ const fakeApp = () => {
     await page.waitForFunction(() => window.calls.includes('banner'));
     await page.waitForTimeout(50); assert.equal(await banner(), '60px'); await shot('app-title');
     await page.click('#open-howto'); assert.equal(await banner(), '60px'); assert.equal(await inters(), 0);
+    assert.equal(await page.locator('.play:visible').count(), 0); assert.equal(await page.locator('.play[hidden]').count(), 2); // アプリの中には出さない
     assert.ok(await page.isVisible('#privacy')); assert.ok(!await page.isVisible('#adset'));
     await page.click('#howto .back'); await page.waitForSelector('#title:not([hidden])'); assert.equal(await inters(), 1); // 遊び方 → トップ
     await page.click('#start'); await page.waitForSelector('#game:not([hidden])'); assert.equal(await inters(), 2); // プレイ開始
@@ -218,6 +219,8 @@ const fakeApp = () => {
       await page.click('#open-howto'); await fits(page, l + ' howto'); await page.click('#howto .back');
       await page.click('#start'); await fits(page, l + ' towns');
       await page.click('#open-power'); await fits(page, l + ' power'); await page.click('#power .back');
+      assert.equal((await page.textContent('#towns .play:visible')).trim(), I.TEXT[l].play); await fits(page, l + ' towns');
+      if (['ja', 'es', 'ar'].includes(l)) await shot('t-' + l);
       await page.click('[data-i="23"]'); await fits(page, l + ' game');
       await page.click('#hand [data-g=fukurokuju]'); await fits(page, l + ' card');
       if (['ar', 'ta', 'de'].includes(l)) await shot('g-' + l);

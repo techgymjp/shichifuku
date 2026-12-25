@@ -429,6 +429,9 @@
     on('adset', () => Ads.showPrivacyOptions());
   }
 
+  // Google Play へのリンクは Web 版だけ（アプリの中には出さない）
+  if (!APP) document.querySelectorAll('.play').forEach((e) => { e.hidden = false; });
+
   const cellOf = (e) => e.target.dataset?.c === undefined ? null : +e.target.dataset.c;
   let pointer = PC ? 'mouse' : 'touch';
   $('board').addEventListener('pointerdown', (e) => { pointer = e.pointerType; });

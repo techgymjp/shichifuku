@@ -4,7 +4,7 @@
   const KEYS = `title start howto towns town daily random moves undo retry hint next share back lang sound
 fortunes people gods around column row diag adj cross
 goal call walk ghost rank touch pc pick stuck unknown out best good win result copied pauper loading happy chain combo power treasure upgrade fever ncombo step2
-privacy adset pause resume adcont noad bonus guide1 guide2 guide3`.split(/\s+/);
+privacy adset pause resume adcont noad bonus guide1 guide2 guide3 play`.split(/\s+/);
   const LANGS = {}, TEXT = {};
   const add = (code, name, body) => {
     LANGS[code] = name;
@@ -75,7 +75,8 @@ add('ja', '日本語', `
 広告で+1手
 家のしるしと同じ福をもつ神様を選びましょう。
 指のマスを押しましょう。色のついた範囲に福が届きます。
-もう一度押すと決定です！`);
+もう一度押すと決定です！
+Google Play で Android 版を入手`);
 add('en', 'English', `
 Seven Lucky Gods: Bringers of Fortune
 Start
@@ -138,7 +139,8 @@ The ad could not be loaded
 +1 move from an ad
 Choose the god whose sign matches the signs on the houses.
 Press the square under the finger. Fortune reaches the colored area.
-Press it again to confirm!`);
+Press it again to confirm!
+Get the Android app on Google Play`);
 add('es', 'Español', `
 Los siete dioses que reparten fortuna
 Empezar
@@ -201,7 +203,8 @@ No se pudo cargar el anuncio
 +1 movimiento por un anuncio
 Elige el dios cuyo símbolo coincide con el de las casas.
 Pulsa la casilla que señala el dedo. La fortuna llega a la zona coloreada.
-¡Púlsala otra vez para confirmar!`);
+¡Púlsala otra vez para confirmar!
+Consigue la app para Android en Google Play`);
 add('pt', 'Português', `
 Os sete deuses que espalham a sorte
 Começar
@@ -264,7 +267,8 @@ Não foi possível carregar o anúncio
 +1 jogada por anúncio
 Escolha o deus cujo símbolo é igual ao das moradias.
 Toque na casa indicada pelo dedo. A sorte chega à área colorida.
-Toque de novo para confirmar!`);
+Toque de novo para confirmar!
+Baixe o app para Android no Google Play`);
 add('de', 'Deutsch', `
 Die sieben Glücksgötter: Glück für alle
 Starten
@@ -327,7 +331,8 @@ Die Werbung konnte nicht geladen werden
 +1 Zug durch Werbung
 Wähle den Gott, dessen Zeichen zu den Zeichen an den Häusern passt.
 Drücke auf das Feld unter dem Finger. Das Glück erreicht den farbigen Bereich.
-Drücke noch einmal zum Bestätigen!`);
+Drücke noch einmal zum Bestätigen!
+Android-App bei Google Play holen`);
 add('fr', 'Français', `
 Les sept dieux qui sèment le bonheur
 Commencer
@@ -390,7 +395,8 @@ Impossible de charger l'annonce
 +1 coup grâce à une annonce
 Choisissez le dieu dont le signe correspond à celui des maisons.
 Appuyez sur la case montrée par le doigt. Le bienfait atteint la zone colorée.
-Appuyez encore une fois pour confirmer !`);
+Appuyez encore une fois pour confirmer !
+Obtenir l'appli Android sur Google Play`);
 add('it', 'Italiano', `
 I sette dèi che portano fortuna
 Inizia
@@ -453,7 +459,8 @@ Impossibile caricare l'annuncio
 +1 mossa da un annuncio
 Scegli il dio con lo stesso segno delle case.
 Premi la casella indicata dal dito. La fortuna raggiunge la zona colorata.
-Premila di nuovo per confermare!`);
+Premila di nuovo per confermare!
+Scarica l'app Android su Google Play`);
 add('ko', '한국어', `
 일곱 복신의 복 나누기
 시작하기
@@ -516,7 +523,8 @@ add('ko', '한국어', `
 광고로 +1수
 집의 표시와 같은 복을 가진 신을 고르세요.
 손가락이 가리키는 칸을 누르세요. 색칠된 범위에 복이 닿습니다.
-한 번 더 누르면 결정됩니다!`);
+한 번 더 누르면 결정됩니다!
+Google Play에서 Android 앱 받기`);
 add('zh-Hant', '繁體中文', `
 七福神送福記
 開始
@@ -579,7 +587,8 @@ add('zh-Hant', '繁體中文', `
 看廣告+1步
 選擇和房子標記相同的神明。
 按下手指所指的格子。福氣會送到有顏色的範圍。
-再按一次就確定!`);
+再按一次就確定!
+在 Google Play 取得 Android 版`);
 add('id', 'Bahasa Indonesia', `
 Tujuh Dewa Pembagi Keberuntungan
 Mulai
@@ -642,7 +651,8 @@ Iklan tidak dapat dimuat
 +1 langkah dari iklan
 Pilih dewa yang tandanya sama dengan tanda di rumah.
 Tekan kotak yang ditunjuk jari. Keberuntungan sampai ke area berwarna.
-Tekan sekali lagi untuk memastikan!`);
+Tekan sekali lagi untuk memastikan!
+Dapatkan aplikasi Android di Google Play`);
 add('ru', 'Русский', `
 Семь богов, дарящих счастье
 Начать
@@ -705,7 +715,8 @@ add('ru', 'Русский', `
 +1 ход за рекламу
 Выберите бога, чей знак совпадает со знаками на домах.
 Нажмите на клетку, куда указывает палец. Счастье дойдёт до цветной области.
-Нажмите ещё раз, чтобы подтвердить!`);
+Нажмите ещё раз, чтобы подтвердить!
+Приложение для Android в Google Play`);
 add('vi', 'Tiếng Việt', `
 Bảy vị thần ban phúc
 Bắt đầu
@@ -768,7 +779,8 @@ Không tải được quảng cáo
 +1 lượt nhờ quảng cáo
 Hãy chọn vị thần có ký hiệu giống ký hiệu trên nhà.
 Nhấn vào ô mà ngón tay đang chỉ. Phúc sẽ đến vùng được tô màu.
-Nhấn lần nữa để xác nhận!`);
+Nhấn lần nữa để xác nhận!
+Tải ứng dụng Android trên Google Play`);
 add('tr', 'Türkçe', `
 Şans Dağıtan Yedi Tanrı
 Başla
@@ -831,7 +843,8 @@ Reklam yüklenemedi
 Reklamla +1 hamle
 İşareti evlerdekiyle aynı olan tanrıyı seç.
 Parmağın gösterdiği kareye bas. Şans, renkli alana ulaşır.
-Onaylamak için bir kez daha bas!`);
+Onaylamak için bir kez daha bas!
+Android uygulamasını Google Play'den edinin`);
 add('th', 'ไทย', `
 เจ็ดเทพเจ้าแจกโชค
 เริ่มเล่น
@@ -894,7 +907,8 @@ add('th', 'ไทย', `
 +1 ตาจากโฆษณา
 เลือกเทพเจ้าที่มีเครื่องหมายตรงกับบ้าน
 กดช่องที่นิ้วชี้อยู่ โชคจะไปถึงบริเวณที่มีสี
-กดอีกครั้งเพื่อยืนยัน!`);
+กดอีกครั้งเพื่อยืนยัน!
+รับแอป Android ที่ Google Play`);
 add('ar', 'العربية', `
 آلهة الحظ السبعة: ناشرو السعادة
 ابدأ
@@ -957,7 +971,8 @@ add('ar', 'العربية', `
 نقلة إضافية من إعلان
 اختر الإله الذي تطابق علامته علامات البيوت.
 اضغط المربع الذي يشير إليه الإصبع. يصل الحظ إلى المنطقة الملوّنة.
-اضغط مرة أخرى للتأكيد!`);
+اضغط مرة أخرى للتأكيد!
+احصل على تطبيق Android من Google Play`);
 add('hi', 'हिन्दी', `
 सौभाग्य बाँटने वाले सात देवता
 शुरू करें
@@ -1020,7 +1035,8 @@ add('hi', 'हिन्दी', `
 विज्ञापन से +1 चाल
 वह देवता चुनें जिनका चिह्न घरों के चिह्न से मिलता है।
 उँगली वाले खाने को दबाएँ। सौभाग्य रंगीन हिस्से तक पहुँचता है।
-पक्का करने के लिए फिर से दबाएँ!`);
+पक्का करने के लिए फिर से दबाएँ!
+Google Play से Android ऐप पाएँ`);
 add('bn', 'বাংলা', `
 সৌভাগ্য বিলানো সাত দেবতা
 শুরু করুন
@@ -1083,7 +1099,8 @@ add('bn', 'বাংলা', `
 বিজ্ঞাপন থেকে +১ চাল
 যে দেবতার চিহ্ন বাড়ির চিহ্নের সঙ্গে মেলে, তাঁকে বেছে নিন।
 আঙুল যে ঘর দেখাচ্ছে সেটি চাপুন। রঙিন অংশে সৌভাগ্য পৌঁছায়।
-নিশ্চিত করতে আবার চাপুন!`);
+নিশ্চিত করতে আবার চাপুন!
+Google Play থেকে Android অ্যাপ নিন`);
 add('ur', 'اردو', `
 خوش قسمتی بانٹنے والے سات دیوتا
 شروع کریں
@@ -1146,7 +1163,8 @@ add('ur', 'اردو', `
 اشتہار سے +1 چال
 وہ دیوتا چنیں جس کا نشان گھروں کے نشان جیسا ہو۔
 انگلی والے خانے کو دبائیں۔ خوش قسمتی رنگین حصے تک پہنچتی ہے۔
-تصدیق کے لیے دوبارہ دبائیں!`);
+تصدیق کے لیے دوبارہ دبائیں!
+Google Play سے Android ایپ حاصل کریں`);
 add('sw', 'Kiswahili', `
 Miungu Saba Wagawa Bahati
 Anza
@@ -1209,7 +1227,8 @@ Tangazo halikuweza kupakiwa
 Hatua +1 kutoka tangazo
 Chagua mungu mwenye alama inayofanana na ya nyumba.
 Bonyeza mraba unaoonyeshwa na kidole. Bahati hufika eneo lenye rangi.
-Bonyeza tena kuthibitisha!`);
+Bonyeza tena kuthibitisha!
+Pata programu ya Android kwenye Google Play`);
 add('ta', 'தமிழ்', `
 அதிர்ஷ்டம் வழங்கும் ஏழு கடவுள்கள்
 தொடங்கு
@@ -1272,7 +1291,8 @@ add('ta', 'தமிழ்', `
 விளம்பரத்தால் +1 நகர்வு
 வீடுகளில் உள்ள குறியைக் கொண்ட கடவுளைத் தேர்ந்தெடுங்கள்.
 விரல் காட்டும் கட்டத்தை அழுத்துங்கள். வண்ணப் பகுதிக்கு அதிர்ஷ்டம் சேரும்.
-உறுதிசெய்ய மீண்டும் அழுத்துங்கள்!`);
+உறுதிசெய்ய மீண்டும் அழுத்துங்கள்!
+Google Play-இல் Android செயலியைப் பெறுங்கள்`);
 
   const RTL = ['ar', 'ur'];
   // ブラウザの言語設定から選ぶ。対応外なら英語。
