@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ホーム画面に出るアプリ名 -->
+    <string name="app_name">七福神送福記</string>
+    <string name="title_activity_main">七福神送福記</string>
+</resources>

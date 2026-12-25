@@ -1,0 +1,8 @@
+{
+  "appId": "jp.techgym.shichifuku",
+  "appName": "七福神の福配り",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#1b4fa3"
+  }
+}

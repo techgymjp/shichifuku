@@ -157,6 +157,13 @@
     return null;
   }
 
+  // お告げと案内に使う。強化すると選べる手が増えて探しきれないことがあるので、まず強化なしの範囲で探す
+  // （強化後も必ず打てる手なので、答えはそのまま使える）。それで解けないときだけ、強化した範囲で探す
+  function advise(stage, b, s, left) {
+    const plain = solve(compile(stage), s, left, 20000);
+    return plain || solve(b, s, left, 20000);
+  }
+
   function rng(seed) {
     let a = seed >>> 0;
     return () => {
@@ -228,6 +235,6 @@
   // 幸福度（％）。町ごとの初期値 base から始まり、全員が幸せになると100
   const happiness = (stage, b, s) => Math.floor(stage.base + (100 - stage.base) * (1 - bits(s.rem) / b.houses.length));
 
-  const api = { GODS, PEOPLE, BY_KEY, rangeOf, happiness, around, cross, GOD_IDS, bits, compile, start, move, canMove, legalCells, isOpen, hauntedMask, solve, rng, generate };
+  const api = { GODS, PEOPLE, BY_KEY, rangeOf, happiness, around, cross, GOD_IDS, bits, compile, start, move, canMove, legalCells, isOpen, hauntedMask, solve, advise, rng, generate };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(typeof window !== 'undefined' ? window : globalThis);

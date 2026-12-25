@@ -111,5 +111,7 @@
     return `<svg viewBox="0 0 60 60" aria-hidden="true">${s}</svg>`;
   };
 
-  root.Art = { COLORS, WISH, treasure, badge, god, icon, pauper, house, tree, pond, ship, poster, rangeMap };
+  const finger = '<path d="M12 4q8-8 14 0l14 24q4-6 9-2 5-3 8 2 7-1 8 6l3 18q1 16-14 20-14 4-22-6L10 44q-3-7 5-8l8 5L10 14q-2-6 2-10z" fill="#fff" stroke="#2b2140" stroke-width="4" stroke-linejoin="round"/>';
+
+  root.Art = { finger, COLORS, WISH, treasure, badge, god, icon, pauper, house, tree, pond, ship, poster, rangeMap };
 })(window);

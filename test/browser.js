@@ -9,6 +9,24 @@ const server = http.createServer((q, r) => {
   fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(d); });
 });
 
+// Capacitor と AdMob のニセモノ。何が呼ばれたかを window.calls に残す
+const fakeApp = () => {
+  const on = {}, calls = window.calls = [];
+  const fire = (k, v) => setTimeout(() => (on[k] || []).forEach((f) => f(v)), 5);
+  window.fire = fire; window.reward = true;
+  const ok = (name, f) => async (o) => { calls.push(name); if (f) f(o); return {}; };
+  const listen = (k, f) => { (on[k] ??= []).push(f); };
+  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', Plugins: {
+    App: { addListener: listen, exitApp: ok('exit') },
+    Share: { share: async (o) => { calls.push('share'); window.shared = o; } },
+    AdMob: { addListener: listen, initialize: ok('init'), requestConsentInfo: async () => ({ status: 'NOT_REQUIRED', canRequestAds: true }),
+      prepareInterstitial: async () => {}, prepareRewardVideoAd: async () => {},
+      showBanner: ok('banner', () => fire('bannerAdSizeChanged', { height: 60 })), resumeBanner: ok('banner'), hideBanner: ok('nobanner'),
+      showInterstitial: ok('inter', () => fire('interstitialAdDismissed')),
+      showRewardVideoAd: ok('reward', () => { fire('onRewardedVideoAdShowed'); if (window.reward) fire('onRewardedVideoAdReward'); fire('onRewardedVideoAdDismissed'); }) },
+  } };
+};
+
 (async () => {
   await new Promise((r) => server.listen(0, r));
   const url = `http://localhost:${server.address().port}/`;
@@ -17,6 +35,7 @@ const server = http.createServer((q, r) => {
     const ctx = await browser.newContext(opt), page = await ctx.newPage(), errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('response', (r) => { if (r.status() >= 400) errors.push(r.url()); });
+    if (opt.app) await page.addInitScript(fakeApp);
     await page.goto(url + q);
     await page.waitForSelector('#start:not([disabled])');
     return { page, errors, shot: (n) => shots && page.screenshot({ path: path.join(shots, n + '.png') }) };
@@ -41,10 +60,10 @@ const server = http.createServer((q, r) => {
     if (document.documentElement.dataset.screen === 'game') {
       const s = document.querySelector('#side').getBoundingClientRect(), b = document.querySelector('#board svg').getBoundingClientRect();
       if (s.bottom > innerHeight + 1) bad.push('side bottom ' + s.bottom);
-      if (b.height < 250) bad.push('board ' + b.height);
+      if (b.height < (document.querySelector('.guide') ? 220 : 250)) bad.push('board ' + b.height);
     }
     return bad;
-  }).then((bad) => assert.deepEqual(bad, [], what));
+  }).then((bad) => assert.deepEqual(bad, [], `${what}: ${bad.join(" | ")}`));
 
   const jobs = {
     async phone() {
@@ -55,8 +74,12 @@ const server = http.createServer((q, r) => {
       assert.ok(text.includes(I.TEXT.ja.touch) && !text.includes(I.TEXT.ja.pc));
       await shot('sp-howto'); await page.click('#howto .back');
       await page.click('#start'); await shot('sp-1');
-      // 1回目のタップは確認だけ
+      // 初めての町は案内どおりに押す。1回目のタップは確認だけ
+      assert.equal(await page.textContent('.guide'), I.TEXT.ja.guide1);
+      assert.equal(await page.locator('.point').count(), 1); await page.click('.point');
+      assert.equal(await page.textContent('.guide'), I.TEXT.ja.guide2); await shot('sp-guide');
       await page.tap('.hit[tabindex]'); assert.equal(await page.textContent('#moves b'), '2');
+      assert.equal(await page.locator('.finger').count(), 1);
       await page.click('#hint');
       assert.equal(await page.locator('.spot').count(), 1);
       await page.tap('#board .hit[data-c="' + C.solve(C.compile(STAGES[0]), C.start(C.compile(STAGES[0])), 1)[0].cell + '"]');
@@ -108,6 +131,46 @@ const server = http.createServer((q, r) => {
       assert.ok((await p2.page.evaluate(() => navigator.clipboard.readText())).includes(I.TEXT.ja.title));
     },
   };
+  jobs.app = async () => {
+    const { page, errors, shot } = await open({ ...phone, locale: 'ja-JP', app: true });
+    const inters = () => page.evaluate(() => new Promise((r) => setTimeout(() => r(window.calls.filter((c) => c === 'inter').length), 60)));
+    const banner = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--banner-h').trim());
+    await page.waitForFunction(() => window.calls.includes('banner'));
+    await page.waitForTimeout(50); assert.equal(await banner(), '60px'); await shot('app-title');
+    await page.click('#open-howto'); assert.equal(await banner(), '60px'); assert.equal(await inters(), 0);
+    assert.ok(await page.isVisible('#privacy')); assert.ok(!await page.isVisible('#adset'));
+    await page.click('#howto .back'); await page.waitForSelector('#title:not([hidden])'); assert.equal(await inters(), 1); // 遊び方 → トップ
+    await page.click('#start'); await page.waitForSelector('#game:not([hidden])'); assert.equal(await inters(), 2); // プレイ開始
+    assert.equal(await banner(), '0px');
+    await page.evaluate(() => window.fire('backButton')); await page.waitForSelector('#pause[open]'); assert.equal(await banner(), '60px'); await shot('app-pause');
+    await page.click('#resume'); await page.waitForSelector('#pause:not([open])', { state: 'attached' }); assert.equal(await inters(), 3); // 再開
+    await solve(page, 0, 2); assert.equal(await banner(), '60px'); await shot('app-result');
+    await page.click('#share'); assert.ok((await page.evaluate(() => window.shared.url)).startsWith('https://techgymjp.github.io/shichifuku/'));
+    await page.click('#next'); await page.waitForSelector('#result:not([open])', { state: 'attached' }); assert.equal(await inters(), 4); // 次の町
+    // 手数を使い切り、あと1手で解ける状態を作る → 広告で1手ふえてクリアできる
+    const b = C.compile(STAGES[1]); let s = C.start(b), use = null;
+    const goal = (s, n) => { // n 手使っても残り1手で解ける手順
+      if (!n) { const r = s.rem && C.solve(b, s, 1); return r ? [r[0]] : null; }
+      for (const g of b.gods) for (const c of C.legalCells(b, s, g)) { const x = C.move(b, s, g, c); if (!x.rem) continue; const r = goal(x, n - 1); if (r) return [{ god: g, cell: c }, ...r]; }
+      return null;
+    };
+    use = goal(s, STAGES[1].par + 1);
+    const tap = async (m) => { for (let k = 0; k < 2; k++) await page.locator(`.hit[data-c="${m.cell}"]`).tap(); };
+    for (const m of use.slice(0, -1)) await tap(m);
+    assert.equal(await page.textContent('#moves b'), '0'); assert.equal(await page.locator('#more').count(), 0);
+    await page.waitForSelector('#more'); await shot('app-more');
+    await page.evaluate(() => { window.reward = false; }); await page.click('#more'); await page.waitForTimeout(100);
+    assert.equal(await page.textContent('#moves b'), '0'); // 途中で閉じたら増えない
+    await page.evaluate(() => { window.reward = true; }); await page.click('#more');
+    await page.waitForFunction(() => document.querySelector('#moves b').textContent === '1');
+    await tap(use[use.length - 1]); await page.waitForSelector('#result[open]');
+    assert.ok((await page.textContent('#score')).includes(I.TEXT.ja.bonus));
+    assert.equal(await inters(), 4);
+    await page.click('#to-towns'); await page.waitForSelector('#towns:not([hidden])'); assert.equal(await inters(), 5);
+    await page.evaluate(() => window.fire('backButton')); await page.waitForSelector('#title:not([hidden])');
+    await page.evaluate(() => window.fire('backButton')); await page.waitForFunction(() => window.calls.includes('exit'));
+    assert.deepEqual(errors, []);
+  };
   // どの画面サイズ・言語でも、タイトルの文字が太陽・船・ボタンに重ならないこと
   jobs.title = async () => {
     const { page, shot } = await open(pc);
@@ -121,6 +184,26 @@ const server = http.createServer((q, r) => {
         });
         assert.ok(r.ok && r.sun > 40, `title ${w}x${h} ${l} ${JSON.stringify(r)}`);
         if (l === 'ja') await shot(`t-${w}x${h}`);
+      }
+    }
+  };
+  // 横向きの小さいスマホでも、結果のボタンがスクロールなしで全部見えること
+  jobs.result = async () => {
+    const { page, shot } = await open({ ...phone, locale: 'ja-JP' });
+    await page.click('#start'); await solve(page, 0, 2);
+    for (const [w, h] of [[568, 320], [667, 375], [844, 390], [932, 430], [360, 640], [390, 844]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const [l, x] of Object.entries(I.TEXT)) {
+        const bad = await page.evaluate(([x, l]) => {
+          document.documentElement.dir = ['ar', 'ur'].includes(l) ? 'rtl' : 'ltr';
+          document.querySelectorAll('#result [data-t]').forEach((e) => { e.textContent = x[e.dataset.t]; });
+          document.querySelector('#rank').textContent = x.best;
+          document.querySelector('#score').innerHTML = `<span>${x.result}</span><span>${x.bonus}</span><span>+3</span>`;
+          const d = document.querySelector('#result');
+          return d.scrollHeight > d.clientHeight + 1 || [...d.querySelectorAll('button')].some((e) => { const r = e.getBoundingClientRect(); return r.bottom > innerHeight || r.right > innerWidth || e.scrollWidth > e.clientWidth + 1; });
+        }, [x, l]);
+        if (l === 'ja') await shot(`r-${w}`);
+        assert.ok(!bad, `result ${w}x${h} ${l}`);
       }
     }
   };
@@ -138,6 +221,11 @@ const server = http.createServer((q, r) => {
       await page.click('[data-i="23"]'); await fits(page, l + ' game');
       await page.click('#hand [data-g=fukurokuju]'); await fits(page, l + ' card');
       if (['ar', 'ta', 'de'].includes(l)) await shot('g-' + l);
+      await page.evaluate(() => { const k = 'shichifuku.save', s = JSON.parse(localStorage.getItem(k)); s.rank = Object.fromEntries([...Array(9)].map((_, i) => [i, 1])); localStorage.setItem(k, JSON.stringify(s)); });
+      await page.goto(url + '?lang=' + l); await page.waitForSelector('#start:not([disabled])'); await page.click('#start');
+      await page.click('[data-i="9"]'); await fits(page, l + ' guide'); await page.click('.point'); await fits(page, l + ' guide2');
+      if (l === 'ta') await shot('g-guide-ta');
+      await page.evaluate(() => { const k = 'shichifuku.save', s = JSON.parse(localStorage.getItem(k)); s.rank = Object.fromEntries([...Array(23)].map((_, i) => [i, 1])); localStorage.setItem(k, JSON.stringify(s)); });
     }
     assert.deepEqual(errors, []);
   };

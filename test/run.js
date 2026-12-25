@@ -70,4 +70,17 @@ STAGES.forEach((st, i) => {
     assert.equal(C.happiness(st, x, s), 100, `stage ${i + 1}`);
   }
 });
+// お告げ: どの強化でも、最初の一手から最後まで答えが出て、そのとおり打てば使える手数の中で解ける
+let slow = 0;
+for (const st of STAGES) for (const lv of [1, 2, 3]) {
+  const b = C.compile(st, Object.fromEntries(C.GOD_IDS.map((g) => [g, lv])));
+  let s = C.start(b);
+  while (s.rem) {
+    const t = Date.now(), p = C.advise(st, b, s, st.par + 1 - s.used);
+    slow = Math.max(slow, Date.now() - t);
+    assert.ok(p && p.length, `advise ${STAGES.indexOf(st) + 1} Lv${lv} ${s.used}手目`);
+    s = C.move(b, s, p[0].god, p[0].cell);
+  }
+}
+console.log(`お告げの最長 ${slow}ms`);
 console.log(`OK: ${STAGES.length} stages, ${Object.keys(I.LANGS).length} languages`);

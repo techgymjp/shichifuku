@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ホーム画面に出るアプリ名 -->
+    <string name="app_name">Miungu ya Bahati</string>
+    <string name="title_activity_main">Miungu ya Bahati</string>
+</resources>

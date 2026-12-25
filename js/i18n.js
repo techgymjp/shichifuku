@@ -3,7 +3,8 @@
   // gods と fortunes は Core.GODS の順、people は Core.PEOPLE の順に | 区切り
   const KEYS = `title start howto towns town daily random moves undo retry hint next share back lang sound
 fortunes people gods around column row diag adj cross
-goal call walk ghost rank touch pc pick stuck unknown out best good win result copied pauper loading happy chain combo power treasure upgrade fever ncombo step2`.split(/\s+/);
+goal call walk ghost rank touch pc pick stuck unknown out best good win result copied pauper loading happy chain combo power treasure upgrade fever ncombo step2
+privacy adset pause resume adcont noad bonus guide1 guide2 guide3`.split(/\s+/);
   const LANGS = {}, TEXT = {};
   const add = (code, name, body) => {
     LANGS[code] = name;
@@ -64,7 +65,17 @@ add('ja', '日本語', `
 神様の強化
 大フィーバー！
 {n}コンボ
-1手で2歩まであるける`);
+1手で2歩まであるける
+プライバシーポリシー
+広告の設定
+ひと休み
+つづける
+広告を見て1手ふやす
+広告を読み込めませんでした
+広告で+1手
+家のしるしと同じ福をもつ神様を選びましょう。
+指のマスを押しましょう。色のついた範囲に福が届きます。
+もう一度押すと決定です！`);
 add('en', 'English', `
 Seven Lucky Gods: Bringers of Fortune
 Start
@@ -117,7 +128,17 @@ Treasure
 Power up gods
 Great Fever!
 {n} combo
-Walks up to 2 steps per move`);
+Walks up to 2 steps per move
+Privacy policy
+Ad settings
+Paused
+Resume
+Watch an ad for 1 more move
+The ad could not be loaded
++1 move from an ad
+Choose the god whose sign matches the signs on the houses.
+Press the square under the finger. Fortune reaches the colored area.
+Press it again to confirm!`);
 add('es', 'Español', `
 Los siete dioses que reparten fortuna
 Empezar
@@ -170,7 +191,17 @@ Tesoros
 Mejorar dioses
 ¡Gran fiebre!
 Combo de {n}
-Camina hasta 2 pasos por movimiento`);
+Camina hasta 2 pasos por movimiento
+Política de privacidad
+Ajustes de anuncios
+En pausa
+Continuar
+Ver un anuncio para 1 movimiento más
+No se pudo cargar el anuncio
++1 movimiento por un anuncio
+Elige el dios cuyo símbolo coincide con el de las casas.
+Pulsa la casilla que señala el dedo. La fortuna llega a la zona coloreada.
+¡Púlsala otra vez para confirmar!`);
 add('pt', 'Português', `
 Os sete deuses que espalham a sorte
 Começar
@@ -223,7 +254,17 @@ Tesouros
 Fortalecer deuses
 Grande Febre!
 Combo de {n}
-Anda até 2 passos por jogada`);
+Anda até 2 passos por jogada
+Política de privacidade
+Configurações de anúncios
+Pausado
+Continuar
+Ver um anúncio para ganhar 1 jogada
+Não foi possível carregar o anúncio
++1 jogada por anúncio
+Escolha o deus cujo símbolo é igual ao das moradias.
+Toque na casa indicada pelo dedo. A sorte chega à área colorida.
+Toque de novo para confirmar!`);
 add('de', 'Deutsch', `
 Die sieben Glücksgötter: Glück für alle
 Starten
@@ -276,7 +317,17 @@ Schätze
 Götter stärken
 Großes Fieber!
 {n}er-Kombo
-Geht bis zu 2 Schritte pro Zug`);
+Geht bis zu 2 Schritte pro Zug
+Datenschutzerklärung
+Werbeeinstellungen
+Pause
+Weiter
+Werbung ansehen für 1 Zug mehr
+Die Werbung konnte nicht geladen werden
++1 Zug durch Werbung
+Wähle den Gott, dessen Zeichen zu den Zeichen an den Häusern passt.
+Drücke auf das Feld unter dem Finger. Das Glück erreicht den farbigen Bereich.
+Drücke noch einmal zum Bestätigen!`);
 add('fr', 'Français', `
 Les sept dieux qui sèment le bonheur
 Commencer
@@ -329,7 +380,17 @@ Trésors
 Renforcer les dieux
 Grande fièvre !
 Combo de {n}
-Marche jusqu'à 2 pas par coup`);
+Marche jusqu'à 2 pas par coup
+Politique de confidentialité
+Paramètres des annonces
+En pause
+Reprendre
+Voir une annonce pour 1 coup de plus
+Impossible de charger l'annonce
++1 coup grâce à une annonce
+Choisissez le dieu dont le signe correspond à celui des maisons.
+Appuyez sur la case montrée par le doigt. Le bienfait atteint la zone colorée.
+Appuyez encore une fois pour confirmer !`);
 add('it', 'Italiano', `
 I sette dèi che portano fortuna
 Inizia
@@ -382,7 +443,17 @@ Tesori
 Potenzia gli dèi
 Grande febbre!
 Combo da {n}
-Cammina fino a 2 passi per mossa`);
+Cammina fino a 2 passi per mossa
+Informativa sulla privacy
+Impostazioni annunci
+In pausa
+Riprendi
+Guarda un annuncio per 1 mossa in più
+Impossibile caricare l'annuncio
++1 mossa da un annuncio
+Scegli il dio con lo stesso segno delle case.
+Premi la casella indicata dal dito. La fortuna raggiunge la zona colorata.
+Premila di nuovo per confermare!`);
 add('ko', '한국어', `
 일곱 복신의 복 나누기
 시작하기
@@ -435,7 +506,17 @@ add('ko', '한국어', `
 신 강화
 대피버!
 {n}콤보
-1수로 2걸음까지 이동`);
+1수로 2걸음까지 이동
+개인정보처리방침
+광고 설정
+일시 정지
+계속하기
+광고 보고 1수 늘리기
+광고를 불러오지 못했습니다
+광고로 +1수
+집의 표시와 같은 복을 가진 신을 고르세요.
+손가락이 가리키는 칸을 누르세요. 색칠된 범위에 복이 닿습니다.
+한 번 더 누르면 결정됩니다!`);
 add('zh-Hant', '繁體中文', `
 七福神送福記
 開始
@@ -488,7 +569,17 @@ add('zh-Hant', '繁體中文', `
 強化神明
 大狂熱!
 {n}連擊
-1步可走2格以內`);
+1步可走2格以內
+隱私權政策
+廣告設定
+暫停
+繼續
+看廣告增加1步
+無法載入廣告
+看廣告+1步
+選擇和房子標記相同的神明。
+按下手指所指的格子。福氣會送到有顏色的範圍。
+再按一次就確定!`);
 add('id', 'Bahasa Indonesia', `
 Tujuh Dewa Pembagi Keberuntungan
 Mulai
@@ -541,7 +632,17 @@ Harta
 Perkuat dewa
 Demam Besar!
 Kombo {n}
-Berjalan hingga 2 kotak per langkah`);
+Berjalan hingga 2 kotak per langkah
+Kebijakan privasi
+Setelan iklan
+Jeda
+Lanjutkan
+Tonton iklan untuk 1 langkah lagi
+Iklan tidak dapat dimuat
++1 langkah dari iklan
+Pilih dewa yang tandanya sama dengan tanda di rumah.
+Tekan kotak yang ditunjuk jari. Keberuntungan sampai ke area berwarna.
+Tekan sekali lagi untuk memastikan!`);
 add('ru', 'Русский', `
 Семь богов, дарящих счастье
 Начать
@@ -594,7 +695,17 @@ add('ru', 'Русский', `
 Усилить богов
 Большой праздник!
 Комбо: {n}
-Проходит до 2 клеток за ход`);
+Проходит до 2 клеток за ход
+Политика конфиденциальности
+Настройки рекламы
+Пауза
+Продолжить
+Посмотреть рекламу: +1 ход
+Не удалось загрузить рекламу
++1 ход за рекламу
+Выберите бога, чей знак совпадает со знаками на домах.
+Нажмите на клетку, куда указывает палец. Счастье дойдёт до цветной области.
+Нажмите ещё раз, чтобы подтвердить!`);
 add('vi', 'Tiếng Việt', `
 Bảy vị thần ban phúc
 Bắt đầu
@@ -647,7 +758,17 @@ Báu vật
 Nâng cấp thần
 Đại náo nhiệt!
 Combo {n}
-Đi tối đa 2 bước mỗi lượt`);
+Đi tối đa 2 bước mỗi lượt
+Chính sách quyền riêng tư
+Cài đặt quảng cáo
+Tạm dừng
+Tiếp tục
+Xem quảng cáo để thêm 1 lượt
+Không tải được quảng cáo
++1 lượt nhờ quảng cáo
+Hãy chọn vị thần có ký hiệu giống ký hiệu trên nhà.
+Nhấn vào ô mà ngón tay đang chỉ. Phúc sẽ đến vùng được tô màu.
+Nhấn lần nữa để xác nhận!`);
 add('tr', 'Türkçe', `
 Şans Dağıtan Yedi Tanrı
 Başla
@@ -700,7 +821,17 @@ Hazine
 Tanrıları güçlendir
 Büyük Coşku!
 {n} kombo
-Bir hamlede 2 adıma kadar yürür`);
+Bir hamlede 2 adıma kadar yürür
+Gizlilik politikası
+Reklam ayarları
+Duraklatıldı
+Devam et
+Reklam izle, 1 hamle kazan
+Reklam yüklenemedi
+Reklamla +1 hamle
+İşareti evlerdekiyle aynı olan tanrıyı seç.
+Parmağın gösterdiği kareye bas. Şans, renkli alana ulaşır.
+Onaylamak için bir kez daha bas!`);
 add('th', 'ไทย', `
 เจ็ดเทพเจ้าแจกโชค
 เริ่มเล่น
@@ -753,7 +884,17 @@ add('th', 'ไทย', `
 เสริมพลังเทพเจ้า
 มหาฟีเวอร์!
 {n} คอมโบ
-เดินได้สูงสุด 2 ก้าวต่อตา`);
+เดินได้สูงสุด 2 ก้าวต่อตา
+นโยบายความเป็นส่วนตัว
+การตั้งค่าโฆษณา
+หยุดชั่วคราว
+เล่นต่อ
+ดูโฆษณาเพื่อเพิ่ม 1 ตา
+โหลดโฆษณาไม่ได้
++1 ตาจากโฆษณา
+เลือกเทพเจ้าที่มีเครื่องหมายตรงกับบ้าน
+กดช่องที่นิ้วชี้อยู่ โชคจะไปถึงบริเวณที่มีสี
+กดอีกครั้งเพื่อยืนยัน!`);
 add('ar', 'العربية', `
 آلهة الحظ السبعة: ناشرو السعادة
 ابدأ
@@ -806,7 +947,17 @@ add('ar', 'العربية', `
 تقوية الآلهة
 الحماسة الكبرى!
 سلسلة {n}
-يمشي حتى خطوتين في النقلة`);
+يمشي حتى خطوتين في النقلة
+سياسة الخصوصية
+إعدادات الإعلانات
+إيقاف مؤقت
+متابعة
+شاهد إعلانًا لتحصل على نقلة إضافية
+تعذّر تحميل الإعلان
+نقلة إضافية من إعلان
+اختر الإله الذي تطابق علامته علامات البيوت.
+اضغط المربع الذي يشير إليه الإصبع. يصل الحظ إلى المنطقة الملوّنة.
+اضغط مرة أخرى للتأكيد!`);
 add('hi', 'हिन्दी', `
 सौभाग्य बाँटने वाले सात देवता
 शुरू करें
@@ -859,7 +1010,17 @@ add('hi', 'हिन्दी', `
 देवताओं की शक्ति बढ़ाएँ
 महाउत्सव!
 {n} कॉम्बो
-1 चाल में 2 कदम तक चलते हैं`);
+1 चाल में 2 कदम तक चलते हैं
+गोपनीयता नीति
+विज्ञापन सेटिंग
+रुका हुआ
+जारी रखें
+विज्ञापन देखकर 1 चाल पाएँ
+विज्ञापन लोड नहीं हो सका
+विज्ञापन से +1 चाल
+वह देवता चुनें जिनका चिह्न घरों के चिह्न से मिलता है।
+उँगली वाले खाने को दबाएँ। सौभाग्य रंगीन हिस्से तक पहुँचता है।
+पक्का करने के लिए फिर से दबाएँ!`);
 add('bn', 'বাংলা', `
 সৌভাগ্য বিলানো সাত দেবতা
 শুরু করুন
@@ -912,7 +1073,17 @@ add('bn', 'বাংলা', `
 দেবতার শক্তি বাড়ান
 মহোৎসব!
 {n} কম্বো
-১ চালে ২ পা পর্যন্ত হাঁটেন`);
+১ চালে ২ পা পর্যন্ত হাঁটেন
+গোপনীয়তা নীতি
+বিজ্ঞাপন সেটিংস
+বিরতি
+চালিয়ে যান
+বিজ্ঞাপন দেখে ১টি চাল পান
+বিজ্ঞাপন লোড করা যায়নি
+বিজ্ঞাপন থেকে +১ চাল
+যে দেবতার চিহ্ন বাড়ির চিহ্নের সঙ্গে মেলে, তাঁকে বেছে নিন।
+আঙুল যে ঘর দেখাচ্ছে সেটি চাপুন। রঙিন অংশে সৌভাগ্য পৌঁছায়।
+নিশ্চিত করতে আবার চাপুন!`);
 add('ur', 'اردو', `
 خوش قسمتی بانٹنے والے سات دیوتا
 شروع کریں
@@ -965,7 +1136,17 @@ add('ur', 'اردو', `
 دیوتاؤں کی طاقت بڑھائیں
 بڑا جشن!
 {n} کومبو
-1 چال میں 2 قدم تک چلتا ہے`);
+1 چال میں 2 قدم تک چلتا ہے
+رازداری کی پالیسی
+اشتہار کی ترتیبات
+وقفہ
+جاری رکھیں
+اشتہار دیکھ کر 1 چال پائیں
+اشتہار لوڈ نہیں ہو سکا
+اشتہار سے +1 چال
+وہ دیوتا چنیں جس کا نشان گھروں کے نشان جیسا ہو۔
+انگلی والے خانے کو دبائیں۔ خوش قسمتی رنگین حصے تک پہنچتی ہے۔
+تصدیق کے لیے دوبارہ دبائیں!`);
 add('sw', 'Kiswahili', `
 Miungu Saba Wagawa Bahati
 Anza
@@ -1018,7 +1199,17 @@ Hazina
 Imarisha miungu
 Shangwe Kuu!
 Mfululizo {n}
-Hutembea hadi miraba 2 kwa hatua moja`);
+Hutembea hadi miraba 2 kwa hatua moja
+Sera ya faragha
+Mipangilio ya matangazo
+Imesimama
+Endelea
+Tazama tangazo upate hatua 1
+Tangazo halikuweza kupakiwa
+Hatua +1 kutoka tangazo
+Chagua mungu mwenye alama inayofanana na ya nyumba.
+Bonyeza mraba unaoonyeshwa na kidole. Bahati hufika eneo lenye rangi.
+Bonyeza tena kuthibitisha!`);
 add('ta', 'தமிழ்', `
 அதிர்ஷ்டம் வழங்கும் ஏழு கடவுள்கள்
 தொடங்கு
@@ -1071,7 +1262,17 @@ add('ta', 'தமிழ்', `
 கடவுள்களை வலுப்படுத்து
 பெரும் கொண்டாட்டம்!
 {n} காம்போ
-1 நகர்வில் 2 அடி வரை நடப்பார்`);
+1 நகர்வில் 2 அடி வரை நடப்பார்
+தனியுரிமைக் கொள்கை
+விளம்பர அமைப்புகள்
+இடைநிறுத்தம்
+தொடர்
+விளம்பரம் பார்த்து 1 நகர்வு பெறு
+விளம்பரத்தை ஏற்ற முடியவில்லை
+விளம்பரத்தால் +1 நகர்வு
+வீடுகளில் உள்ள குறியைக் கொண்ட கடவுளைத் தேர்ந்தெடுங்கள்.
+விரல் காட்டும் கட்டத்தை அழுத்துங்கள். வண்ணப் பகுதிக்கு அதிர்ஷ்டம் சேரும்.
+உறுதிசெய்ய மீண்டும் அழுத்துங்கள்!`);
 
   const RTL = ['ar', 'ur'];
   // ブラウザの言語設定から選ぶ。対応外なら英語。

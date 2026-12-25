@@ -3,6 +3,7 @@
   const RATE = 22050;
   const hz = (n) => 440 * 2 ** ((n - 69) / 12);
   let ctx, bgm, on = true;
+  let held = false; // 全画面広告の間は止めておく
   const buf = {};
   try { on = localStorage.getItem('shichifuku.sound') !== 'off'; } catch {}
 
@@ -65,7 +66,7 @@
     bgm = ctx.createBufferSource(); bgm.buffer = buf.bgm; bgm.loop = true; bgm.connect(g); bgm.start();
   }
   // 必ずタップの中から呼ぶ（ブラウザの自動再生制限のため）
-  function unlock() { if (ctx && on) { ctx.resume().catch(() => {}); music(); } }
+  function unlock() { if (ctx && on && !held) { ctx.resume().catch(() => {}); music(); } }
   function toggle() {
     on = !on;
     try { localStorage.setItem('shichifuku.sound', on ? 'on' : 'off'); } catch {}
@@ -75,8 +76,12 @@
   let started = false;
   document.addEventListener('pointerdown', () => { started = true; }, { once: true });
   document.addEventListener('visibilitychange', () => {
-    if (!ctx || !started || !on) return;
-    if (document.hidden) ctx.suspend(); else ctx.resume().catch(() => {});
+    wake();
   });
-  root.Sound = { prepare, play, unlock, toggle, isOn: () => on };
+  function wake() {
+    if (!ctx || !started) return;
+    if (!on || held || document.hidden) ctx.suspend(); else ctx.resume().catch(() => {});
+  }
+  function hold(v) { held = v; wake(); }
+  root.Sound = { prepare, play, unlock, toggle, hold, isOn: () => on };
 })(window);

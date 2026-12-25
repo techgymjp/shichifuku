@@ -1,4 +1,6 @@
-:root { color-scheme: light; --sea: #1b4fa3; --deep: #123f7d; --ink: #221a3a; --paper: #fff; --red: #d9322b; --gold: #eda400; --line: #cfdaf0;
+:root { color-scheme: light; --sea: #1b4fa3; --deep: #123f7d; --ink: #221a3a; --paper: #fff; --red: #d9322b; --gold: #eda400; --line: #cfdaf0; --banner-h: 0px;
+  /* アプリでは Capacitor が --safe-area-inset-* を入れる（古い WebView は env() が 0 になるため） */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --sans: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", system-ui, "Noto Sans", sans-serif; }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
@@ -14,7 +16,7 @@ button:disabled { opacity: .5; cursor: default; }
 svg { display: block; }
 
 /* タイトル */
-#title { height: 100dvh; min-height: 420px; overflow: hidden; background: #123f7d; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 12px; padding: max(4vh, env(safe-area-inset-top)) 20px max(2vh, env(safe-area-inset-bottom)); text-align: center; }
+#title { height: 100vh; height: 100dvh; min-height: 420px; overflow: hidden; background: #123f7d; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 12px; padding: max(4vh, var(--safe-top)) 20px calc(max(2vh, var(--safe-bottom)) + var(--banner-h)); text-align: center; }
 #title > h1, #title > .menu { position: relative; z-index: 1; }
 #poster { width: 100%; }
 #poster svg { width: 100%; height: 100%; overflow: visible; }
@@ -26,8 +28,8 @@ h1 { font-weight: 900; color: #fff; font-size: clamp(32px, 8.500vw, 64px); max-w
 .lang select { flex: 1; font-size: 16px; }
 
 /* 読みもの・一覧 */
-.sheet { background: #fff; min-height: 100dvh; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
-.screen > header { display: flex; align-items: center; gap: 10px; background: var(--sea); color: #fff; padding: max(8px, env(safe-area-inset-top)) max(12px, 50vw - 480px) 8px; }
+.sheet { background: #fff; min-height: 100vh; min-height: 100dvh; padding-bottom: max(32px, var(--safe-bottom)); }
+.screen > header { display: flex; align-items: center; gap: 10px; background: var(--sea); color: #fff; padding: max(8px, var(--safe-top)) max(12px, 50vw - 480px) 8px; }
 .sheet > header { position: sticky; top: 0; z-index: 2; }
 header h2 { flex: 1; font-size: 19px; }
 .back, #sound { flex: none; width: 44px; padding: 10px; background: #fff2; box-shadow: none; color: #fff; }
@@ -58,7 +60,7 @@ header h2 { flex: 1; font-size: 19px; }
 .lv { color: #7a5200; font-weight: 800; }
 
 /* 遊ぶ画面 */
-#game { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; background: #e8effb; }
+#game { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; background: #e8effb; }
 #game > header { padding-bottom: 4px; }
 #status { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; background: var(--sea); color: #fff; padding: 2px max(16px, 50vw - 480px) 8px; font-size: 13px; line-height: 1.3; }
 #moves { display: grid; justify-items: center; max-width: 100px; text-align: center; }
@@ -73,10 +75,10 @@ header h2 { flex: 1; font-size: 19px; }
 #combo i.on { background: #ffd75e; } #combo.fever i { background: #ff8a5c; }
 #board { display: grid; place-items: center; padding: 8px; }
 #board svg { width: 100%; height: 100%; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-#side { background: #fff; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+#side { background: #fff; padding: 8px 12px max(8px, var(--safe-bottom)); display: grid; gap: 8px; }
 #hand { display: flex; justify-content: center; gap: 6px; }
 #hand button { flex: 0 1 72px; padding: 2px; position: relative; background: #f1f5fd; }
-#hand button svg:first-child { width: 100%; max-height: 64px; }
+#hand button > svg { width: 100%; max-height: 64px; }
 #hand button[aria-pressed=true] { background: #ffe7a3; box-shadow: inset 0 0 0 3px var(--red); }
 #hand .out { opacity: .55; }
 #hand .out[aria-pressed=true] { opacity: 1; }
@@ -98,13 +100,32 @@ header h2 { flex: 1; font-size: 19px; }
 .link { stroke: #eda400; stroke-width: 6; stroke-dasharray: 2 11; stroke-linecap: round; } .link.lit { stroke-dasharray: none; stroke: #ffd75e; }
 .god { transition: transform .22s ease-out; }
 .ghost.gone { visibility: hidden; }
-.hit { fill: transparent; cursor: pointer; }
+.hit { fill: transparent; cursor: pointer; outline: none; }
 .can { fill: #fff; } .can.walk { fill: #ffe7a3; }
 .beam { opacity: .55; } .ring { fill: none; stroke: #d9322b; stroke-width: 6; } .ring.sub { stroke: #eda400; } .spot { fill: none; stroke: #d9322b; stroke-width: 7; }
 .hit:focus-visible { outline: none; stroke: var(--red); stroke-width: 6; }
 
+/* はじめての町の案内 */
+.point::after { content: ""; position: absolute; inset: 0; border-radius: 12px; border: 4px solid var(--red); animation: pulse 1s ease-in-out infinite alternate; pointer-events: none; }
+.finger { animation: poke .7s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes pulse { to { opacity: .25; } }
+@keyframes poke { to { transform: translate(8px, 10px); } }
+#info .guide { font-size: 15px; line-height: 1.3; font-weight: 800; color: #a81f1c; }
+#info .guide + p { margin-top: 2px; font-size: 13px; line-height: 1.3; }
+#hand .give { position: absolute; bottom: -2px; inset-inline-end: -2px; display: flex; }
+#hand .give svg { width: 20px; }
+#hand .give svg + svg { margin-inline-start: -6px; }
+#info .more { background: var(--gold); box-shadow: none; margin-top: 6px; }
+
+#howto { padding-bottom: calc(24px + var(--safe-bottom) + var(--banner-h)); }
+#app-info { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; width: min(960px, 100%); margin: auto; padding: 0 16px 16px; font-size: 14px; }
+#app-info a { color: #1b4fa3; padding: 12px 0; }
+#pause { padding: 24px 20px; }
+
 /* 結果など */
-dialog { border: 0; border-radius: 20px; padding: 0 20px 20px; width: min(400px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); overflow: auto; text-align: center; color: var(--ink); background: #fff; }
+dialog { border: 0; border-radius: 20px; padding: 0 20px 20px; width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 24px - var(--banner-h)); overflow: auto; text-align: center; color: var(--ink); background: #fff; }
+/* 下のバナー広告に重ならないよう、バナーの分だけ上で中央に置く */
+dialog { inset: 0 0 var(--banner-h); margin: auto; }
 dialog::backdrop { background: #0b2650b0; }
 dialog[open] { display: grid; gap: 10px; }
 #result-ship { margin: 0 -20px; background: linear-gradient(#1b4fa3, #7fb7e3 70%, #2f7fc4 70%); }
@@ -128,6 +149,17 @@ dialog[open] { display: grid; gap: 10px; }
   #tools { grid-template-columns: 1fr; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  /* 結果は左に船、右に文字とボタンを並べ、スクロールなしで全部見せる */
+  #result { width: min(720px, calc(100vw - 32px)); padding: 0; overflow: hidden; }
+  #result[open] { grid-template-columns: 38% minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-inline-end: 16px; }
+  #result > * { grid-column: 2 / -1; }
+  #result #result-ship { grid-area: 1 / 1 / 7 / 2; margin: 0; display: grid; align-items: center; }
+  #result-ship svg { width: 94%; padding: 0; }
+  #rank { font-size: 28px; padding-top: 12px; } #result p { font-size: 14px; line-height: 1.3; }
+  #result .big { min-height: 46px; font-size: 17px; }
+  #result #next { grid-column: 2; } #result #share { grid-column: 3; line-height: 1.2; font-size: 14px; }
+  #result #next[hidden] + #share { grid-column: 2 / -1; }
+  #result .pair { padding-bottom: 12px; }
   #title { min-height: 280px; padding-block: 10px; } h1, h1:lang(ja), :lang(ja) h1 { font-size: 34px; } .menu { grid-template-columns: repeat(3, 1fr); width: 100%; align-items: center; }
   #game { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 46%); } #game > header, #status { grid-column: 1; } #side { grid-area: 1 / 2 / 4 / 3; align-content: center; }
 }
@@ -136,4 +168,4 @@ dialog[open] { display: grid; gap: 10px; }
   .bob { animation: bob 5s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(10px); } }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

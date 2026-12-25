@@ -3,7 +3,7 @@
 七福神を町に呼び、限られた手数で全員を幸せにするパズルゲーム。
 https://techgymjp.github.io/shichifuku/
 
-ビルド不要の静的サイトです。`main` のルートをそのまま GitHub Pages で公開します。
+Web 版はビルド不要の静的サイトです。`main` のルートをそのまま GitHub Pages で公開します。
 
 ## ルール
 
@@ -27,7 +27,31 @@ https://techgymjp.github.io/shichifuku/
 
 - `js/core.js` ルール、最短手順のソルバー、町の生成（画面に依存しない）
 - `js/stages.js` 本編60町（`node tools/make-stages.js` で生成。番号を付けるとその町だけ作り直す）
+- `js/ads.js` アプリの広告（Web 版では何もしない）
 - `js/i18n.js` 20言語の文章 / `js/art.js` SVG の絵 / `js/sound.js` 起動時に合成する音 / `js/game.js` 画面と操作
+
+## Android アプリ
+
+[Capacitor](https://capacitorjs.com/) でゲームを同梱しています（オフラインで遊べます）。アプリ ID は `jp.techgym.shichifuku`、縦画面固定です。
+
+- 動作確認用 APK のページ: https://github.com/techgymjp/shichifuku/releases/tag/android-latest
+- APK 直接: https://github.com/techgymjp/shichifuku/releases/latest/download/shichifuku.apk
+
+<img src="docs/apk-qr.png" alt="APK ページの QR コード" width="180">
+
+`main` に push すると `.github/workflows/android.yml` が APK を作り、上のページに載せます。Secrets にアップロード鍵の 4 つ（`ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_ALIAS`、`ANDROID_KEY_PASSWORD`）があれば、Google Play 用の AAB も Artifact（`shichifuku-release-aab`）に出します。
+
+### 広告（アプリだけ。Web 版には出ない）
+
+| 種類 | 場面 |
+|---|---|
+| バナー | タイトル、遊び方、ポーズ、結果 |
+| 全画面 | 町を始めるとき、遊び方からタイトルへ戻るとき、ポーズからの再開・町えらび、結果からの次の町・やり直す・町えらび |
+| リワード | 手数が尽き、あと1手あれば解けるときに「広告を見て1手ふやす」（1つの町で1回） |
+
+APK は常に Google のテスト広告です。AAB だけ `ADMOB_MODE=production` で本番広告になります。本番の広告ユニット ID は `js/ads.js` の `UNITS.production`（空の種類は出ない）、AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id` です。
+
+アイコンは `node scripts/make-icons.js`、ストア用の画像は `node scripts/store-shots.js` で作り直せます。掲載文は `docs/store/listing.md`。
 
 ## テスト
 
@@ -37,3 +61,7 @@ node test/browser.js  # 実ブラウザでの通しプレイ（Playwright が必
 ```
 
 公開中のファイルを変えたら、`index.html` の `?v=` の番号を上げる（古い表示が端末に残るのを防ぐため）。
+
+## ライセンス
+
+著作権はテックジム株式会社に帰属します（All rights reserved）。許可のない複製・改変・再配布、Web サイトやアプリとしての公開・販売を禁止します。テックジムの受講生は学習目的に限り複製・改変できます。詳しくは `LICENSE` をご覧ください。
