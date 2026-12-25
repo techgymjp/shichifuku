@@ -42,7 +42,7 @@
     {"map":["aTa.sT","..Th.h","u.TB..","T..a.h","ff..v."],"gods":["ebisu","benzaiten","fukurokuju","bishamon","hotei"],"par":5,"base":17},
     {"map":[".a....","...mf.","TB..fi","asmm..","..T.aT",".vs.T."],"gods":["daikoku","fukurokuju","jurojin","benzaiten","bishamon"],"par":6,"base":16},
     {"map":["fT....","fmmm.T",".fa...",".BBf.T","...T.i","Ts..vT"],"gods":["daikoku","ebisu","benzaiten","hotei","bishamon","fukurokuju"],"par":6,"base":15},
-    {"map":["hh..ma",".T...a","T.TT.B","a.ueB.","i....v",".fTe.."],"gods":["daikoku","jurojin","ebisu","hotei","benzaiten","fukurokuju","bishamon"],"par":7,"base":14},
+    {"map":[".B.v..","fB....","mTm.s.","m.p.s.","..mTT.","Tiah.."],"gods":["daikoku","jurojin","ebisu","hotei","benzaiten","fukurokuju","bishamon"],"par":7,"base":14},
     {"map":["v.BT.","..afW","..Wmm","v....",".e.mp"],"gods":["daikoku","ebisu","bishamon","jurojin"],"par":5,"base":16},
     {"map":["T.B.h","pa..W",".mh.W","pm..h","..h.h"],"gods":["daikoku","benzaiten","hotei","bishamon"],"par":5,"base":15},
     {"map":["T...W.","auuua.","..h.uv",".WW.h.",".W.Bs."],"gods":["ebisu","benzaiten","fukurokuju","bishamon","hotei"],"par":5,"base":14},
