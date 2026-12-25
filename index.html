@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja" data-screen="title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>七福神の福配り</title>
+<meta name="description" content="七福神を町に呼び、限られた手数でみんなを幸せにするパズルゲーム。20言語対応。">
+<meta name="theme-color" content="#1b4fa3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="七福神の福配り / Seven Lucky Gods">
+<meta property="og:description" content="七福神を町に呼び、限られた手数でみんなを幸せにするパズルゲーム">
+<meta property="og:url" content="https://techgymjp.github.io/shichifuku/">
+<meta property="og:image" content="https://techgymjp.github.io/shichifuku/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="title" class="screen">
+  <div id="poster"></div>
+  <div class="cover">
+    <h1 data-t="title">七福神の福配り</h1>
+    <div class="menu">
+      <button id="start" class="big" disabled></button>
+      <button id="open-howto" data-t="howto"></button>
+      <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></svg><select id="lang" data-l="lang"></select></label>
+    </div>
+  </div>
+</main>
+
+<main id="howto" class="screen sheet" hidden>
+  <header><button class="back" data-l="back"></button><h2 data-t="howto"></h2></header>
+  <div id="howto-body"></div>
+</main>
+
+<main id="towns" class="screen sheet" hidden>
+  <header><button class="back" data-l="back"></button><h2 data-t="towns"></h2><span class="purse"></span></header>
+  <div class="wide">
+    <button id="daily" data-t="daily"></button><button id="random" data-t="random"></button><button id="open-power" data-t="upgrade"></button>
+  </div>
+  <div id="town-list"></div>
+</main>
+
+<main id="power" class="screen sheet" hidden>
+  <header><button class="back" data-l="back"></button><h2 data-t="upgrade"></h2><span class="purse"></span></header>
+  <div id="power-list"></div>
+</main>
+
+<main id="game" class="screen" hidden>
+  <header><button class="back" data-l="back"></button><h2 id="town-name"></h2><button id="sound" data-l="sound"></button></header>
+  <div id="status">
+    <p id="moves"><span data-t="moves"></span><b></b></p>
+    <div id="joy"><p><span data-t="happy"></span><b></b></p><div class="bar"><i></i></div></div>
+    <div id="combo" role="img"></div>
+  </div>
+  <div id="board"></div>
+  <div id="side">
+    <div id="hand" role="group"></div>
+    <div id="info" aria-live="polite"></div>
+    <div id="tools"><button id="undo" data-t="undo"></button><button id="retry" data-t="retry"></button><button id="hint" data-t="hint"></button></div>
+  </div>
+</main>
+
+<dialog id="result" aria-labelledby="rank">
+  <div id="result-ship"></div>
+  <h2 id="rank"></h2>
+  <p data-t="win"></p>
+  <p id="score"></p>
+  <button id="next" class="big" data-t="next"></button>
+  <button id="share" data-t="share"></button>
+  <div class="pair"><button id="again" data-t="retry"></button><button id="to-towns" data-t="towns"></button></div>
+</dialog>
+<div id="banner" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<noscript>JavaScript を有効にしてください。 / Please enable JavaScript.</noscript>
+<script src="js/core.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
