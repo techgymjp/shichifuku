@@ -1,6 +1,6 @@
 {
   "name": "shichifuku",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "七福神の福配り パズルゲーム（Web / Android）",
   "scripts": {
