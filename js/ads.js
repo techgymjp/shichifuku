@@ -10,7 +10,7 @@ const Ads = (() => {
     },
     production: {
       interstitial: 'ca-app-pub-6411535997477460/3427761925',
-      rewarded: '',
+      rewarded: 'ca-app-pub-6411535997477460/3410761699',
       banner: 'ca-app-pub-6411535997477460/2678107836',
     },
   };
