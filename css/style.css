@@ -14,12 +14,11 @@ button:disabled { opacity: .5; cursor: default; }
 svg { display: block; }
 
 /* タイトル */
-#title { position: relative; height: 100dvh; min-height: 480px; overflow: hidden; }
-#title { background: #123f7d; }
-#poster { position: absolute; inset: 0 0 calc(200px + max(2vh, env(safe-area-inset-bottom))); }
-#poster svg { width: 100%; height: 100%; }
-.cover { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 16px; padding: max(6vh, env(safe-area-inset-top)) 20px max(2vh, env(safe-area-inset-bottom)); text-align: center; }
-h1 { font-weight: 900; color: #fff; font-size: clamp(32px, 8.500vw, 64px); max-width: 15em; text-wrap: balance; line-height: 1.15; }
+#title { height: 100dvh; min-height: 420px; overflow: hidden; background: #123f7d; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 12px; padding: max(4vh, env(safe-area-inset-top)) 20px max(2vh, env(safe-area-inset-bottom)); text-align: center; }
+#title > h1, #title > .menu { position: relative; z-index: 1; }
+#poster { width: 100%; }
+#poster svg { width: 100%; height: 100%; overflow: visible; }
+h1 { font-weight: 900; color: #fff; font-size: clamp(32px, 8.500vw, 64px); max-width: 15em; text-wrap: balance; line-height: 1.15; paint-order: stroke fill; -webkit-text-stroke: .14em #123f7d; }
 :lang(ja) h1, h1:lang(ja) { font-size: clamp(40px, 11vw, 88px); }
 .menu { display: grid; gap: 10px; width: min(300px, 100%); }
 .lang { display: flex; align-items: center; gap: 8px; color: #fff; }
@@ -129,7 +128,7 @@ dialog[open] { display: grid; gap: 10px; }
   #tools { grid-template-columns: 1fr; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  #title { min-height: 300px; } h1, h1:lang(ja), :lang(ja) h1 { font-size: 34px; } .cover { padding-block: 12px; } #poster { bottom: 0; } .menu { grid-template-columns: repeat(3, 1fr); width: 100%; align-items: center; }
+  #title { min-height: 280px; padding-block: 10px; } h1, h1:lang(ja), :lang(ja) h1 { font-size: 34px; } .menu { grid-template-columns: repeat(3, 1fr); width: 100%; align-items: center; }
   #game { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 46%); } #game > header, #status { grid-column: 1; } #side { grid-area: 1 / 2 / 4 / 3; align-content: center; }
 }
 /* 飾りの動きはマウスのある端末だけ。スマホでは動かさない */

@@ -92,11 +92,11 @@
       ${[150, 225, 300, 375, 450].map((x) => `<circle cx="${x}" cy="330" r="10" fill="#f5b301"/>`).join('')}`;
   };
 
-  const seaRow = (y, fill, line, off) => `<g transform="translate(${off} ${y})"><path d="M-80 20${'q40-34 80 0'.repeat(17)}V400H-80z" fill="${fill}"/><path d="M-80 20${'q40-34 80 0'.repeat(17)}" fill="none" stroke="${line}" stroke-width="5"/></g>`;
-  // 縦長の画面では船が切れないよう、左右を詰めて空を高くする
-  const poster = (gods, tall) => `<svg viewBox="${tall ? '250 -350 700 1150' : '0 0 1200 800'}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  const seaRow = (y, fill, line, off) => `<g transform="translate(${off} ${y})"><path d="M-2480 20${'q40-34 80 0'.repeat(77)}V400H-2480z" fill="${fill}"/><path d="M-2480 20${'q40-34 80 0'.repeat(77)}" fill="none" stroke="${line}" stroke-width="5"/></g>`;
+  // 枠には太陽と船だけを収め、空と海は枠の外まで描く（はみ出して画面いっぱいに広がる）
+  const poster = (gods) => `<svg viewBox="270 195 660 575" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b4fa3"/><stop offset=".45" stop-color="#7fb7e3"/><stop offset=".72" stop-color="#ffd9c4"/></linearGradient></defs>
-    <path d="M-600-900h2400V800H-600z" fill="#1b4fa3"/><path d="M-600 0h2400v800H-600z" fill="url(#sky)"/><circle cx="600" cy="400" r="190" fill="#e8362f"/>
+    <path d="M-2400-3000h6000V800h-6000z" fill="#1b4fa3"/><path d="M-2400 150h6000v650h-6000z" fill="url(#sky)"/><circle cx="600" cy="400" r="190" fill="#e8362f"/>
     <path d="M150 640Q420 560 530 372 600 352 670 372 780 560 1050 640z" fill="#2c5fae"/><path d="M468 460Q506 416 530 372 600 352 670 372 694 416 732 460L690 442 660 476 622 440 584 480 546 444 512 474z" fill="#fff"/>
     <path d="M235 300q20-34 56-22 22-30 58-8 40-4 42 30zM815 225q20-34 56-22 22-30 58-8 40-4 42 30z" fill="#fff"/>
     ${seaRow(600, '#2f7fc4', '#a9d8f2', -20)}<g class="bob"><g transform="translate(270 345) scale(1.100)">${ship(gods)}</g></g>${seaRow(690, '#1c5fa8', '#7cbce6', 20)}${seaRow(745, '#123f7d', '#4e93cc', -10)}</svg>`;

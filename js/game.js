@@ -361,10 +361,7 @@
   $('lang').addEventListener('change', () => { lang = save.lang = $('lang').value; store(); applyLang(); });
 
   // ---- 起動: 絵を出し、音を全部作り終えてから開始ボタンを有効にする
-  const upright = matchMedia('(max-aspect-ratio: 1/1)');
-  const paint = () => { $('poster').innerHTML = Art.poster(GOD_IDS, upright.matches); };
-  upright.addEventListener('change', paint);
-  paint();
+  $('poster').innerHTML = Art.poster(GOD_IDS);
   applyLang();
   try { history.replaceState({ screen: 'title' }, ''); } catch {}
   const begin = () => { ready = true; $('start').disabled = false; $('start').textContent = t('start'); };

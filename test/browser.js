@@ -108,6 +108,22 @@ const server = http.createServer((q, r) => {
       assert.ok((await p2.page.evaluate(() => navigator.clipboard.readText())).includes(I.TEXT.ja.title));
     },
   };
+  // どの画面サイズ・言語でも、タイトルの文字が太陽・船・ボタンに重ならないこと
+  jobs.title = async () => {
+    const { page, shot } = await open(pc);
+    for (const [w, h] of [[360, 640], [390, 844], [760, 445], [760, 645], [844, 390], [1024, 768], [1200, 630], [1920, 1080], [2560, 1080]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const l of ['ja', 'en', 'de', 'ru', 'ta']) {
+        await page.selectOption('#lang', l);
+        const r = await page.evaluate(() => {
+          const q = (s) => document.querySelector(s).getBoundingClientRect(), a = q('#title h1'), sun = q('#poster circle'), boat = q('#poster .bob'), m = q('.menu');
+          return { ok: a.bottom <= Math.min(sun.top, boat.top) && a.left >= 0 && a.right <= innerWidth && boat.left >= 0 && boat.right <= innerWidth && m.bottom <= innerHeight && q('.menu').top >= boat.top + boat.height * 0.7, sun: sun.height };
+        });
+        assert.ok(r.ok && r.sun > 40, `title ${w}x${h} ${l} ${JSON.stringify(r)}`);
+        if (l === 'ja') await shot(`t-${w}x${h}`);
+      }
+    }
+  };
   // 20言語 × 小さいスマホで、はみ出しがないこと
   const codes = Object.keys(I.LANGS);
   for (let k = 0; k < 2; k++) jobs['langs' + k] = async () => {

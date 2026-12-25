@@ -1,12 +1,12 @@
-// 本編24町を作り js/stages.js に書き出す:  node tools/make-stages.js
-// 番号を付けるとその町だけ作り直す:  node tools/make-stages.js 23 7200（7200 は乱数の種）
+// 本編60町を作り js/stages.js に書き出す:  node tools/make-stages.js
+// 番号を付けるとその町だけ作り直す:  node tools/make-stages.js 23 7200 や 25-60（7200 は乱数の種）
 // 町どうしは独立なので、CPU の数だけ子プロセスに分けて同時に作る。
 const fs = require('fs'), os = require('os'), path = require('path');
 const { fork } = require('child_process');
 const C = require('../js/core.js');
 const D = 'daikoku', J = 'jurojin', E = 'ebisu', H = 'hotei', B = 'benzaiten', F = 'fukurokuju', V = 'bishamon';
 const ALL = C.GOD_IDS;
-const limitMs = (i) => i >= 17 ? 14000 : 3500; // 1つの町を選ぶのにかける時間（難しい町ほど長く）
+const limitMs = (i) => i >= 24 ? 4000 : i >= 17 ? 14000 : 3500; // 1つの町を選ぶのにかける時間（難しい町ほど長く）
 const S = (w, h, par, gods, houses, base, extra = {}) => ({ w, h, par, gods, houses, base, ...extra });
 const SEED = +process.argv[3] || 7100;
 const specs = [
@@ -35,6 +35,18 @@ const specs = [
   S(6, 6, 7, ALL, 14, 10, { trees: 3, ghosts: 2, min: 12, kinds: 7, chain: 2 }),
   S(6, 6, 7, ALL, 15, 5, { ponds: 2, trees: 1, ghosts: 3, min: 12, kinds: 7, chain: 2 }),
 ];
+// 25〜60番: 6町ごとに、手札をしぼった町から七福神そろい踏みの町へ山なりに難しくなる
+const HANDS = [[D, E, V, J], [D, B, H, V], [E, B, F, V, H], [D, F, J, B, V], [D, E, B, H, V, F], ALL];
+for (let i = 24; i < 60; i++) {
+  const step = i % 6, wave = Math.floor((i - 24) / 6); // wave は 0〜5
+  const gods = HANDS[step], small = step < 2;
+  specs.push(S(small ? 5 : 6, small || step === 2 ? 5 : 6, [5, 5, 5, 6, 6, 7][step], gods, [11, 11, 12, 13, 14, 14][step], 25 - wave * 3 - step, {
+    [wave % 2 ? 'ponds' : 'trees']: small ? 2 : 4,
+    ghosts: Math.min(3, Math.floor((wave + step) / 3)) || (step === 3 ? 1 : 0),
+    min: [7, 7, 8, 9, 10, 11][step], kinds: Math.min(gods.length, 6), chain: gods.includes(D) && (gods.includes(E) || gods.includes(B)) ? 1 + (wave > 2 && step > 3) : 0,
+    walk: small ? 0.5 : 0.25,
+  }));
+}
 
 // 「いちばん多く配れる手」を選び続けるだけで解ける割合。低いほど考えがいがある。
 function greedyRate(stage, rand) {
@@ -62,6 +74,9 @@ function build(i) {
   for (let k = 0; k < 400 && (Date.now() < until || !best); k++) {
     const st = C.generate(rand, { ...o, budget: 20000 });
     if (!st) continue;
+    // ゲーム内の「お告げ」の計算量でも答えが出る町だけを使う
+    const b = C.compile(st);
+    if (!C.solve(b, C.start(b), st.par + 1, 20000)) continue;
     const r = greedyRate(st, rand), score = Math.abs(r - target) - st.map.join('').replace(/[.TWB]/g, '').length * 0.01;
     if (!best || score < best.score) best = { st, r, score };
   }
@@ -72,7 +87,7 @@ function build(i) {
 if (process.send) {
   process.on('message', (i) => process.send(build(i)));
 } else {
-  const only = (process.argv[2] || '').split(',').filter(Boolean).map((x) => x - 1);
+  const only = (process.argv[2] || '').split(',').filter(Boolean).flatMap((x) => { const [a, z = a] = x.split('-').map(Number); return Array.from({ length: z - a + 1 }, (_, i) => a + i); }).map((x) => x - 1);
   const todo = only.length ? only : specs.map((_, i) => i);
   const out = only.length ? [...require('../js/stages.js')] : [];
   let done = 0; const total = todo.length;

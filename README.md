@@ -26,7 +26,7 @@ https://techgymjp.github.io/shichifuku/
 ## ファイル
 
 - `js/core.js` ルール、最短手順のソルバー、町の生成（画面に依存しない）
-- `js/stages.js` 本編24町（`node tools/make-stages.js` で生成。番号を付けるとその町だけ作り直す）
+- `js/stages.js` 本編60町（`node tools/make-stages.js` で生成。番号を付けるとその町だけ作り直す）
 - `js/i18n.js` 20言語の文章 / `js/art.js` SVG の絵 / `js/sound.js` 起動時に合成する音 / `js/game.js` 画面と操作
 
 ## テスト
@@ -35,3 +35,5 @@ https://techgymjp.github.io/shichifuku/
 node test/run.js      # ルール、全町が最短手数で解けること、翻訳の抜け
 node test/browser.js  # 実ブラウザでの通しプレイ（Playwright が必要）
 ```
+
+公開中のファイルを変えたら、`index.html` の `?v=` の番号を上げる（古い表示が端末に残るのを防ぐため）。
