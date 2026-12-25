@@ -9,9 +9,9 @@ const Ads = (() => {
       banner: 'ca-app-pub-3940256099942544/9214589741',
     },
     production: {
-      interstitial: '',
+      interstitial: 'ca-app-pub-6411535997477460/3427761925',
       rewarded: '',
-      banner: '',
+      banner: 'ca-app-pub-6411535997477460/2678107836',
     },
   };
   const RETRY_MS = 20000;      // 読み込みに失敗したら少し待って再挑戦する
