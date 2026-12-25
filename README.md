@@ -51,7 +51,7 @@ Web 版はビルド不要の静的サイトです。`main` のルートをその
 
 APK は常に Google のテスト広告です。AAB だけ `ADMOB_MODE=production` で本番広告になります。本番の広告ユニット ID は `js/ads.js` の `UNITS.production`（空の種類は出ない）、AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `admob_app_id` です。
 
-アイコンは `node scripts/make-icons.js`、ストア用の画像は `node scripts/store-shots.js` で作り直せます。掲載文は `docs/store/listing.md`。
+アイコンは `node scripts/make-icons.js`、ストア用の画像（20言語）は `node scripts/store-shots.js [言語コード…]` で作り直せます。掲載文は `docs/store/listings/<言語コード>.txt`（1行目アプリ名、2行目簡単な説明、3行目スクリーンショットの見出し、4行目から詳しい説明）を直し、`node scripts/store-listings.js` で文字数を確かめて `listings.json` にまとめます。Google Play への登録と申請は techgymjp/play-publisher の Actions で行います。
 
 ## テスト
 

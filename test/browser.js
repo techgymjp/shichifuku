@@ -124,7 +124,7 @@ const fakeApp = () => {
       await page.evaluate(() => { navigator.share = async (d) => { window.shared = d; }; });
       await page.click('#start'); await solve(page, 0, 2); await page.click('#share');
       const d = await page.evaluate(() => window.shared);
-      assert.ok(d.text.includes(I.TEXT.en.title) && d.url.endsWith('?lang=en'));
+      assert.ok(d.text.includes(I.TEXT.en.title) && d.url === 'https://techgym.jp/column/claude-code-game-shichifuku/');
       // 音: 開始前に全部できていて、タップ後に鳴る状態になる
       const p2 = await open({ ...pc, permissions: ['clipboard-read', 'clipboard-write'] });
       await p2.page.click('#start'); await solve(p2.page, 0, 1); await p2.page.click('#share');
@@ -145,7 +145,7 @@ const fakeApp = () => {
     await page.evaluate(() => window.fire('backButton')); await page.waitForSelector('#pause[open]'); assert.equal(await banner(), '60px'); await shot('app-pause');
     await page.click('#resume'); await page.waitForSelector('#pause:not([open])', { state: 'attached' }); assert.equal(await inters(), 3); // 再開
     await solve(page, 0, 2); assert.equal(await banner(), '60px'); await shot('app-result');
-    await page.click('#share'); assert.ok((await page.evaluate(() => window.shared.url)).startsWith('https://techgymjp.github.io/shichifuku/'));
+    await page.click('#share'); assert.ok((await page.evaluate(() => window.shared.url)) === 'https://techgym.jp/column/claude-code-game-shichifuku/');
     await page.click('#next'); await page.waitForSelector('#result:not([open])', { state: 'attached' }); assert.equal(await inters(), 4); // 次の町
     // 手数を使い切り、あと1手で解ける状態を作る → 広告で1手ふえてクリアできる
     const b = C.compile(STAGES[1]); let s = C.start(b), use = null;
@@ -191,7 +191,7 @@ const fakeApp = () => {
   jobs.result = async () => {
     const { page, shot } = await open({ ...phone, locale: 'ja-JP' });
     await page.click('#start'); await solve(page, 0, 2);
-    for (const [w, h] of [[568, 320], [667, 375], [844, 390], [932, 430], [360, 640], [390, 844]]) {
+    for (const [w, h] of [[568, 320], [667, 375], [844, 390], [932, 430], [360, 556], [360, 640], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h });
       for (const [l, x] of Object.entries(I.TEXT)) {
         const bad = await page.evaluate(([x, l]) => {

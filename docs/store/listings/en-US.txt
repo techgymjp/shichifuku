@@ -1,0 +1,65 @@
+Seven Lucky Gods: Logic Puzzle
+A relaxing offline brain puzzle: place Japan's lucky gods and save the town!
+@Bring color back to the town|Few moves. Where will you call them?|A finger guides your first moves|Fewest moves = Great fortune|Power up your gods with treasure|60 towns and a new one every day
+A gray town has lost its luck, and the seven lucky gods of Japan have come to help.
+Seven Lucky Gods is a turn-based logic puzzle game about bringing fortune to people who need it. Call each god to the right road, cover the right houses, and make the whole town happy before you run out of moves.
+
+There is no timer and no rush. Solve one town on the train, or one more before bed. If you enjoy sudoku, chess problems, box-pushing puzzles or other brain teasers where every move counts, you will feel at home here.
+
+HOW TO PLAY
+1. Look at the sign on a house to see which fortune the person needs
+2. Choose the god who carries the same sign
+3. Tap an empty road to see how far the fortune will reach
+4. Tap again to confirm, and everyone in range becomes happy
+Reach 100% happiness to clear the town. Use the fewest possible moves for "Great fortune", or one more for "Good fortune". In your first towns a pointing finger shows you exactly where to tap, so you can learn by playing.
+
+MEET THE SEVEN GODS
+Each god gives a different blessing and reaches a different set of squares. Working out how they fit together is the heart of the puzzle.
+- Daikokuten: money and wealth for the poor and for merchants on the 8 squares around him
+- Ebisu: good business and big catches for fishers along the whole row
+- Bishamonten: victory and protection for samurai and villagers up to 2 squares away
+- Benzaiten: art and talent for musicians and artisans on the diagonals
+- Fukurokuju: health and happiness for the sick and the elderly right next to him
+- Jurojin: long life for elders along the whole column
+- Hotei: smiles and family harmony for troubled families all around him
+
+SIMPLE RULES, DEEP STRATEGY
+Walking gods: a god already in town can walk to the next road and share fortune again. Is it better to call someone new or to move someone you have?
+Chains: when a merchant becomes happy, business picks up, and fortune spreads to fishers and artisans nearby.
+God of poverty: no fortune can reach the squares around him. Drive him away with Bishamonten first.
+Combos: keep delivering fortune without undoing or restarting. Seven in a row starts a Great Fever!
+
+COLLECT TREASURE AND POWER UP
+Every town you save rewards you with treasure. Spend it to make your favorite gods stronger, so that they reach more squares and later walk up to 2 steps in one move.
+
+PLENTY OF TOWNS TO SOLVE
+- 60 towns that grow from gentle warm-ups to tricky brain twisters
+- Today's town, a new daily puzzle for your routine
+- Random towns whenever you want a fresh challenge
+
+STUCK? NO PROBLEM
+Undo a move, restart as often as you like, or ask for a hint to see a good next move. You are free to experiment.
+
+MADE TO BE COMFORTABLE
+- Plays offline, so it works on a plane or on the subway
+- Portrait screen that is easy to play with one hand
+- No account needed
+- Light and quick, with short puzzles for a coffee break
+- Share your result with friends and family
+- Available in 20 languages
+
+A GOOD CHOICE IF YOU LIKE
+- logic games, strategy puzzles, grid puzzles and brain training
+- calm single-player games for adults
+- quiet games without a time limit
+- Japanese culture, folklore and cute illustrated characters
+
+WHO ARE THE SEVEN LUCKY GODS?
+In Japan, the seven lucky gods, or Shichifukujin, are a beloved symbol of good fortune. At New Year they are often pictured sailing together on a treasure ship. In this game their traditional blessings are the key to every solution, so you will learn their names and stories as you play.
+
+QUESTIONS
+Can I play without the internet? Yes. All 60 towns, the daily town and random towns work offline.
+Is my progress saved? Yes. Cleared towns, treasure and power-ups are saved on your device.
+Are there ads? Yes, the app shows ads. When you are just one move short, you can also choose to watch an ad for one more move.
+
+The next town is waiting. Where will you call the first god?

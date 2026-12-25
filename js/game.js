@@ -5,7 +5,7 @@
   const PC = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const COST = [4, 8]; // Lv1→2, Lv2→3
   const FEVER = 7;
-  const SITE = 'https://techgymjp.github.io/shichifuku/'; // シェアに付ける URL（アプリの中の location は使えない）
+  const SITE = 'https://techgym.jp/column/claude-code-game-shichifuku/'; // シェアに付ける URL
   const APP = Ads.native;
   const plugin = (n) => APP ? window.Capacitor.Plugins[n] : null;
 
@@ -371,7 +371,7 @@
     play('r' + seed, made(seed, true), push);
   }
   async function share() {
-    const url = `${SITE}?lang=${lang}`;
+    const url = SITE;
     const text = `${t('title')}\n${townName()} ${t(run.rank === 2 ? 'best' : 'good')} ${t('result', now().s.used)}${run.bonus ? ` (${t('bonus')})` : ''}`;
     if (APP) { try { await plugin('Share').share({ text, url }); } catch {} return; }
     if (!PC && navigator.share) {

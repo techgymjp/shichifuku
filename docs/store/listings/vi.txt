@@ -1,0 +1,64 @@
+Bảy vị thần: Giải đố trí tuệ
+Game giải đố logic chơi offline: gọi các vị thần may mắn và cứu cả thị trấn!
+@Mang sắc màu trở lại thị trấn|Số lượt có hạn. Gọi thần đến đâu?|Ngón tay chỉ dẫn những lượt đầu|Ít lượt nhất = Đại cát|Dùng báu vật để nâng cấp thần|60 thị trấn và thị trấn mới mỗi ngày
+Một thị trấn xám xịt đã mất đi vận may, và bảy vị thần may mắn của Nhật Bản đến giúp đỡ.
+Đây là game giải đố logic theo lượt, nơi bạn mang phúc lành đến cho những người đang cần. Hãy gọi từng vị thần đến đúng con đường, chạm tới đúng ngôi nhà và làm cho cả thị trấn hạnh phúc trước khi hết lượt.
+
+Không có đồng hồ đếm giờ, không cần vội vàng. Giải một thị trấn trên tàu điện, rồi thêm một thị trấn nữa trước khi ngủ. Nếu bạn thích sudoku, cờ thế, trò đẩy hộp hay những câu đố mà mỗi nước đi đều quan trọng, trò chơi rèn luyện trí não này dành cho bạn.
+
+CÁCH CHƠI
+1. Nhìn ký hiệu trên nhà để biết người đó cần phúc gì
+2. Chọn vị thần có cùng ký hiệu
+3. Chạm vào con đường trống để xem phúc lành lan đến đâu
+4. Chạm lần nữa để xác nhận, mọi người trong vùng đó sẽ hạnh phúc
+Đạt 100% hạnh phúc là cứu được thị trấn. Dùng ít lượt nhất bạn sẽ nhận "Đại cát", nhiều hơn một lượt là "Cát". Ở những thị trấn đầu tiên, một ngón tay sẽ chỉ cho bạn chỗ cần nhấn, nên người mới cũng dễ bắt đầu.
+
+BẢY VỊ THẦN, BẢY SỨC MẠNH
+Mỗi vị thần ban một loại phúc và có phạm vi khác nhau. Tìm ra cách kết hợp chính là niềm vui lớn nhất.
+- Daikokuten: tiền tài cho người nghèo và thương nhân ở 8 ô xung quanh
+- Ebisu: buôn may bán đắt và được mùa cá cho ngư dân trên cả hàng ngang
+- Bishamonten: chiến thắng và bảo hộ cho võ sĩ samurai và dân làng trong 2 ô
+- Benzaiten: nghệ thuật và tài năng cho nhạc sĩ và thợ thủ công theo đường chéo
+- Fukurokuju: sức khỏe cho người bệnh và người cao tuổi ở ô liền kề
+- Jurojin: trường thọ cho người cao tuổi trên cả cột dọc
+- Hotei: nụ cười và sự hòa thuận cho gia đình đang lo âu ở xung quanh
+
+LUẬT ĐƠN GIẢN, CHIẾN THUẬT SÂU SẮC
+Thần biết đi: vị thần đã ở trong thị trấn có thể bước sang con đường bên cạnh và ban phúc lần nữa. Nên gọi thần mới hay di chuyển thần đang có?
+Phản ứng dây chuyền: khi thương nhân hạnh phúc, thị trấn trở nên sung túc và phúc lành lan sang ngư dân, thợ thủ công gần đó.
+Thần nghèo: phúc lành không đến được các ô xung quanh. Hãy dùng Bishamonten để xua đuổi trước.
+Combo: liên tục ban phúc mà không hoàn tác hay chơi lại. Bảy lần liên tiếp sẽ mở ra Đại náo nhiệt!
+
+THU THẬP BÁU VẬT, NÂNG CẤP THẦN
+Mỗi thị trấn được cứu sẽ tặng bạn báu vật. Hãy dùng chúng để vị thần yêu thích có phạm vi rộng hơn, rồi đi được tối đa 2 bước mỗi lượt.
+
+NHIỀU THỊ TRẤN ĐỂ GIẢI
+- 60 thị trấn, từ nhẹ nhàng đến thật sự hóc búa
+- Thị trấn hôm nay, câu đố mới mỗi ngày
+- Thị trấn ngẫu nhiên bất cứ khi nào bạn muốn thử thách mới
+
+BỊ KẸT? ĐỪNG LO
+Hoàn tác một lượt, chơi lại bao nhiêu lần tùy thích hoặc xem gợi ý. Bạn cứ thoải mái thử nhiều cách.
+
+THIẾT KẾ DỄ CHỊU
+- Chơi offline không cần mạng, trên máy bay hay khi đi du lịch
+- Màn hình dọc, dễ chơi bằng một tay
+- Không cần tạo tài khoản
+- Nhẹ và nhanh, hợp với những lúc nghỉ ngắn
+- Chia sẻ kết quả với bạn bè và gia đình
+- Hỗ trợ 20 ngôn ngữ
+
+PHÙ HỢP NẾU BẠN THÍCH
+- game trí tuệ, game chiến thuật, game xếp hình logic và rèn luyện tư duy
+- game một người chơi nhẹ nhàng, không giới hạn thời gian
+- văn hóa Nhật Bản, truyện dân gian và nhân vật dễ thương
+
+BẢY VỊ THẦN MAY MẮN LÀ AI?
+Ở Nhật Bản, Shichifukujin là biểu tượng may mắn được yêu mến từ lâu. Vào dịp năm mới, họ thường được vẽ cùng nhau trên một con thuyền báu. Trong trò chơi, phúc lành của họ chính là chìa khóa của mỗi lời giải.
+
+CÂU HỎI THƯỜNG GẶP
+Có chơi được khi không có mạng không? Có, tất cả thị trấn đều chơi được offline.
+Tiến trình có được lưu không? Có, ngay trên thiết bị của bạn.
+Có quảng cáo không? Có. Khi chỉ thiếu một lượt, bạn có thể tự chọn xem quảng cáo để nhận thêm lượt đó.
+
+Thị trấn tiếp theo đang chờ. Bạn sẽ gọi vị thần đầu tiên đến đâu?

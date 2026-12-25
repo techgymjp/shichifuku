@@ -31,7 +31,7 @@ const root = path.join(__dirname, '..'), res = path.join(root, 'android/app/src/
     const kind = f === 'splash.png' ? 'splash' : f.includes('background') ? 'background' : f.includes('foreground') ? 'foreground' : f.includes('round') ? 'round' : 'icon';
     await draw(kind, b.readUInt32BE(16), b.readUInt32BE(20), file);
   }
-  await draw('square', 512, 512, path.join(root, 'docs/store/icon-512.png'));
+  await draw('square', 512, 512, path.join(root, 'docs/store/play/icon-512.png'));
   await draw('square', 1024, 1024, path.join(root, 'assets/icon-only.png'));
   await browser.close();
 })();

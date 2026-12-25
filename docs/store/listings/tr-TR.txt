@@ -1,0 +1,65 @@
+Yedi Şans Tanrısı: Bulmaca
+İnternetsiz zekâ oyunu: şans tanrılarını yerleştir, bütün kasabayı kurtar!
+@Kasabaya renk getir|Az hamle var. Nereye çağırmalı?|İlk hamlelerde parmak yol gösterir|En az hamle = Büyük şans|Hazineyle tanrıları güçlendir|60 kasaba ve her gün yenisi
+Gri bir kasaba şansını kaybetti ve Japonya'nın yedi şans tanrısı yardıma geldi.
+Bu sıra tabanlı mantık bulmacasında, ihtiyacı olan insanlara şans dağıtıyorsun. Her tanrıyı doğru yola çağır, doğru evlere ulaş ve hamlelerin bitmeden bütün kasabayı mutlu et.
+
+Süre sınırı yok, acele yok. Metroda bir kasaba çöz, uyumadan önce bir tane daha. Sudoku, satranç problemleri, kutu itme oyunları veya her hamlenin önemli olduğu zekâ oyunlarını seviyorsan bu bulmaca tam sana göre.
+
+NASIL OYNANIR
+1. Evin üzerindeki işarete bak ve kişinin hangi şansa ihtiyacı olduğunu öğren
+2. Aynı işareti taşıyan tanrıyı seç
+3. Boş bir yola dokunarak şansın nereye kadar ulaşacağını gör
+4. Onaylamak için bir kez daha dokun; alandaki herkes mutlu olur
+Mutluluk %100 olunca kasaba kurtulur. En az hamleyle "Büyük şans", bir fazlasıyla "İyi şans" kazanırsın. İlk kasabalarda bir parmak nereye basacağını gösterir, böylece oynarken öğrenirsin.
+
+YEDİ TANRIYLA TANIŞ
+Her tanrının verdiği şans ve ulaştığı kareler farklıdır. Doğru birleşimi bulmak bulmacanın kalbidir.
+- Daikokuten: çevredeki 8 karede yoksullara ve tüccarlara para ve zenginlik
+- Ebisu: bütün satırdaki balıkçılara bol kazanç ve bereketli av
+- Bishamonten: 2 kareye kadar samuraylara ve köylülere zafer ve koruma
+- Benzaiten: çapraz karelerde müzisyenlere ve zanaatkârlara sanat ve yetenek
+- Fukurokuju: bitişik karelerde hastalara ve yaşlılara sağlık ve mutluluk
+- Jurojin: bütün sütundaki yaşlılara uzun ömür
+- Hotei: çevresindeki dertli ailelere gülümseme ve huzur
+
+BASİT KURALLAR, DERİN STRATEJİ
+Yürüyen tanrılar: Kasabadaki bir tanrı yandaki yola yürüyüp yeniden şans dağıtabilir. Yenisini mi çağırmalı, eldekini mi yürütmeli?
+Zincirleme: Bir tüccar mutlu olunca kasaba canlanır, şans yakındaki balıkçılara ve zanaatkârlara da yayılır.
+Yoksulluk tanrısı: Çevresindeki karelere şans ulaşmaz. Önce Bishamonten ile onu kov.
+Kombo: Geri almadan ve baştan başlamadan şans dağıtmaya devam et. Art arda yedi kez olursa Büyük Coşku başlar!
+
+HAZİNE TOPLA, TANRILARI GÜÇLENDİR
+Kurtardığın her kasaba sana hazine verir. Bununla sevdiğin tanrılar daha uzağa ulaşır, sonra da bir hamlede 2 adıma kadar yürür.
+
+ÇÖZÜLECEK PEK ÇOK KASABA
+- Kolaydan gerçek beyin yakan bulmacalara uzanan 60 kasaba
+- Günün kasabası: her gün yeni bir bulmaca
+- Yeni bir meydan okuma istediğinde rastgele kasabalar
+
+TAKILDIN MI? SORUN DEĞİL
+Bir hamleyi geri al, istediğin kadar baştan başla ya da ipucu iste. Farklı yolları rahatça dene.
+
+RAHAT OYNANIR
+- İnternetsiz oynanır; uçakta, metroda veya yolculukta yanında
+- Dikey ekran, tek elle kolay kullanım
+- Hesap açmak gerekmez
+- Hafif ve hızlı; kısa molalar için ideal
+- Sonucunu arkadaşlarınla ve ailenle paylaş
+- 20 dilde oynanabilir
+
+ŞUNLARI SEVENLER İÇİN
+- mantık oyunları, strateji oyunları, akıl oyunları ve beyin egzersizi
+- süre sınırı olmayan, sakin, tek kişilik oyunlar
+- yetişkinler için dinlendirici bulmacalar
+- Japon kültürü, halk hikâyeleri ve sevimli çizimler
+
+YEDİ ŞANS TANRISI KİMDİR?
+Shichifukujin, Japonya'da çok sevilen bir uğur simgesidir. Yeni yılda çoğu zaman hep birlikte bir hazine gemisinde resmedilirler. Bu oyunda onların getirdiği şans, her çözümün anahtarıdır.
+
+SORULAR
+İnternet olmadan oynanır mı? Evet, bütün kasabalar çevrimdışı oynanır.
+İlerlemem kaydedilir mi? Evet, cihazında saklanır.
+Reklam var mı? Evet. Yalnızca bir hamlen eksikse, istersen reklam izleyip o hamleyi kazanabilirsin.
+
+Sıradaki kasaba seni bekliyor. İlk tanrıyı nereye çağıracaksın?

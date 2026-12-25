@@ -148,6 +148,11 @@ dialog[open] { display: grid; gap: 10px; }
   #info { min-height: 150px; flex-direction: column; text-align: center; font-size: 16px; } #info > svg { width: 90px; }
   #tools { grid-template-columns: 1fr; }
 }
+/* 縦の短い画面では、結果の船と文字を小さくしてボタンまで見せる */
+@media (max-height: 620px) and (orientation: portrait) {
+  #result-ship svg { height: 104px; padding: 0; }
+  #rank { font-size: 26px; padding-top: 8px; }
+}
 @media (max-height: 500px) and (orientation: landscape) {
   /* 結果は左に船、右に文字とボタンを並べ、スクロールなしで全部見せる */
   #result { width: min(720px, calc(100vw - 32px)); padding: 0; overflow: hidden; }
